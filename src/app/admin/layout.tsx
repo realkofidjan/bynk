@@ -38,7 +38,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="h-screen bg-background text-foreground flex overflow-hidden">
+    <div className="h-dvh bg-background text-foreground flex overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-56 lg:w-64 border-r border-foreground/10 bg-background shrink-0">
         {/* Sidebar Header */}

@@ -1432,13 +1432,13 @@ export default function BookPage() {
   const closeTerms = useCallback(() => setShowTerms(false), []);
 
   return (
-    <main className="h-screen bg-background relative flex flex-col overflow-hidden overscroll-none selection:bg-foreground/20">
+    <main className="fixed inset-0 overflow-y-auto overflow-x-hidden overscroll-y-contain sm:overflow-hidden bg-background flex flex-col selection:bg-foreground/20">
 
       {/* Ambient glow */}
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-br from-foreground/[0.02] via-transparent to-transparent" />
 
       {/* Content container */}
-      <div className="relative z-10 flex flex-col h-full pt-24 sm:pt-28 pb-6 px-4 sm:px-10 lg:px-16 overflow-hidden">
+      <div className="relative z-10 flex flex-col min-h-full sm:h-full pt-24 sm:pt-28 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] px-4 sm:px-10 lg:px-16 sm:overflow-hidden">
         {/* Pending Booking Notification Banner */}
         {pendingBooking && (
           <motion.div

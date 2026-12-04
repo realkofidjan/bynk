@@ -109,7 +109,7 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <main className="fixed inset-0 z-30 bg-background text-foreground flex flex-col items-center justify-center px-4 font-sans">
+    <main className="fixed inset-0 z-30 overflow-y-auto bg-background text-foreground flex flex-col items-center justify-center-safe px-4 py-24 font-sans">
       <Suspense
         fallback={
           <div className="flex items-center gap-2 text-foreground/50">

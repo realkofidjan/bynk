@@ -430,7 +430,7 @@ function LookupContent() {
 
 export default function BookingLookupPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground pt-28 sm:pt-32 pb-20 px-4 sm:px-8 selection:bg-foreground/20">
+    <main className="fixed inset-0 overflow-y-auto overflow-x-hidden overscroll-y-contain bg-background text-foreground pt-28 sm:pt-32 pb-20 px-4 sm:px-8 selection:bg-foreground/20">
       <Suspense
         fallback={
           <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4">

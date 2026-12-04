@@ -85,7 +85,7 @@ export default function GalleryClient() {
   const downloadsAvailable = shoot?.downloadsAvailable !== false;
 
   return (
-    <div className="w-full max-w-6xl mx-auto flex flex-col items-center z-10 h-full max-h-full min-h-0 overflow-hidden">
+    <div className="w-full max-w-6xl mx-auto flex flex-col items-center z-10 h-full max-h-full min-h-0 overflow-y-auto overflow-x-hidden">
       <AnimatePresence mode="wait">
         {!shoot ? (
           <motion.div
