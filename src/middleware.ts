@@ -24,6 +24,9 @@ const LEGACY_ROUTES = ['/upload', '/shoots', '/schedule'];
 /** API routes that require admin authentication */
 const PROTECTED_API_PREFIXES = ['/api/upload', '/api/shoots'];
 
+/** Public API routes under a protected prefix — clients open these from payment links without logging in */
+const PUBLIC_API_ROUTES = ['/api/shoots/checkout'];
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -37,7 +40,8 @@ export async function middleware(request: NextRequest) {
   }
 
   const isProtectedPage = PROTECTED_PAGE_PREFIXES.some((p) => pathname.startsWith(p));
-  const isProtectedApi = PROTECTED_API_PREFIXES.some((p) => pathname.startsWith(p));
+  const isPublicApi = PUBLIC_API_ROUTES.includes(pathname);
+  const isProtectedApi = !isPublicApi && PROTECTED_API_PREFIXES.some((p) => pathname.startsWith(p));
 
   if (!isProtectedPage && !isProtectedApi) {
     return NextResponse.next();
